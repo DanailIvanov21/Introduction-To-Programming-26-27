@@ -77,6 +77,31 @@
 
 - memory leak - не е освободена памет, заделена с new
 
+Пример:
+
+```c
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(void)
+{
+    int *arr = malloc(3 * sizeof(int));
+
+    if (arr == NULL) {
+        return 1;
+    }
+
+    arr[0] = 10;
+    arr[1] = 20;
+    arr[2] = 30;
+
+    printf("%d %d %d\n", arr[0], arr[1], arr[2]);  // 10 20 30
+
+    free(arr);
+    return 0;
+}
+
+```
 
 ### Задачи:
 
