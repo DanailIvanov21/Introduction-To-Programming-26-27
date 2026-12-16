@@ -377,12 +377,14 @@ for (size_t i = 0; i < rowsCount; i++)
 ## 2. Изтриване
 
  ```c
-for (size_t i = 0; i < rowsCount; i++)
-{
+void deleteMatrix( int*** matrix, size_t rowsCount) {
+  for (size_t i = 0; i < rowsCount; i++)
+   {
     free(dynamicMatrix[i]);
-}
+   }
 
-free(dynamicMatrix);
+ free(dynamicMatrix);
+}
  ```
 
 ### Задачи:
