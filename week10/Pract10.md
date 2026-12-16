@@ -471,7 +471,7 @@ void free_matrix(int ***matrix, int rows)
 ```
 Изход:
 ```c
-[10 20 4 2]
+[10 20 4]
 ```
 
 ## Задача 5:
