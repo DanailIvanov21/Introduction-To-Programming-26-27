@@ -108,6 +108,7 @@ for (size_t i = 0; i < rowsCount; i++)
 
 - При rowsCount = 4 и colsCount = 5, резултатът ще е следният:
 
+```
 
 <img width="581" height="401" alt="Screenshot (1431)" src="https://github.com/user-attachments/assets/7fd91ac1-9dfd-496b-b6f0-8b4b9bc2e700" />
 
