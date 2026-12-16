@@ -267,6 +267,7 @@ if (arr == NULL) {
 // arr[0] ... arr[9] са равни на 0
 ``` 
 **ВАЖНО. Ако calloc() не успее да задели паметта, ни връща NULL, затова ВИНАГИ проверяваме за валиден указател.**
+  
 ---
 ### realloc()
 Променя размера на вече заделен блок памет – може да го увеличи или да го намали.
@@ -359,15 +360,38 @@ int main(void)
 ## 1. Създаване
 
  ```c
-   int **dynamicMatrix = malloc(rowsCount * sizeof(int *));
+int** allocate_matrix(const int r, const int c){
+    
+    /*
+        Как алокираме памет за редовете?
 
-for (size_t i = 0; i < rowsCount; i++)
-{
-    dynamicMatrix[i] = malloc(colsCount * sizeof(int));
+        Заделяме ROWS_SIZE на брой указатели към цели числа. Това са ROWS_SIZE на брой масиви,
+        които ще трябва да заделим индивидуално...
+
+        Имаме: ROWS_SIZE * sizeof(int*) = 15 * 8 байта 
+    */
+
+    int **matrix = malloc(r * sizeof(int *));
+    if (matrix == NULL) return NULL; //> Задължителна проверка!
+
+    for (int i = 0; i < r; i++) {
+
+    /*
+        Заделяме Индивидуални размери за всеки един ред от матрицата,
+        не е нужно да са с еднакъв размер стига да има как да го знаем след това при освобождавне 
+    */
+
+        matrix[i] = malloc(c * sizeof(int));
+        if (matrix[i] == NULL)
+        {
+            free_matrix(&matrix, i);
+            return NULL;
+        }
+
+    }
+
+    return matrix;
 }
-
-- При rowsCount = 4 и colsCount = 5, резултатът ще е следният:
-
 ```
 
 <img width="581" height="401" alt="Screenshot (1431)" src="https://github.com/user-attachments/assets/7fd91ac1-9dfd-496b-b6f0-8b4b9bc2e700" />
@@ -377,13 +401,19 @@ for (size_t i = 0; i < rowsCount; i++)
 ## 2. Изтриване
 
  ```c
-void deleteMatrix( int*** matrix, size_t rowsCount) {
-  for (size_t i = 0; i < rowsCount; i++)
-   {
-    free(dynamicMatrix[i]);
-   }
+void free_matrix(int ***matrix, int rows) 
+{
+    // Искаме да работим с истинския указател на матрицата, затова се подава по адрес!
+    int **tmp = *matrix;
+    if(tmp == NULL) return;
 
- free(dynamicMatrix);
+    for(int i = 0; i < rows; ++i)
+    {
+        free(tmp[i]);
+    }
+
+    free(tmp);
+    *matrix = NULL;
 }
  ```
 
